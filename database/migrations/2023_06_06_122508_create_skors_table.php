@@ -16,11 +16,12 @@ return new class extends Migration
         Schema::create('skors', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
-            $table->text('idKandidat');
-            $table->integer('komunikasi');
-            $table->integer('kerjasama');
-            $table->integer('kejujuran');
-            $table->integer('interpersonal');
+            $table->integer('lama_kerja');
+            $table->integer('prestasi_kerja');
+            $table->integer('pendidikan');
+            $table->integer('usia');
+            $table->integer('wawancara');
+            $table->integer('sikap_perilaku');
         });
     }
 
