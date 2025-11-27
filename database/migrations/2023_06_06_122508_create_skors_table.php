@@ -8,14 +8,13 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
         Schema::create('skors', function (Blueprint $table) {
             $table->id();
             $table->timestamps();
+            $table->foreignId('kandidat_id')->constrained('kandidats')->onDelete('cascade'); // Foreign key ke kandidats
             $table->integer('lama_kerja');
             $table->integer('prestasi_kerja');
             $table->integer('pendidikan');
@@ -27,10 +26,8 @@ return new class extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('skors');
     }

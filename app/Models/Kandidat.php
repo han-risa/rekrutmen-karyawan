@@ -8,16 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Kandidat extends Model
 {
     use HasFactory;
-    protected $fillable = [
-        'nama',
-        'jenisKelamin',
-        'alamat',
-        'email',
-        'noHp',
-    ];
 
-    public function skors()
+    protected $fillable = ['nama', 'jenisKelamin', 'alamat', 'email', 'noHp'];
+
+    // Relasi one-to-one ke Skor
+    public function skor()
     {
-        return $this->hasOne(Skor::class, 'idKandidat', 'id');
+        return $this->hasOne(Skor::class);
     }
 }

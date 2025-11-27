@@ -8,15 +8,12 @@ use Illuminate\Database\Eloquent\Model;
 class Skor extends Model
 {
     use HasFactory;
-    protected $fillable = [
-        'komunikasi',
-        'kerjasama',
-        'kejujuran',
-        'interpersonal'
-    ];
 
-    public function kandidats()
+    protected $fillable = ['kandidat_id', 'lama_kerja', 'prestasi_kerja', 'pendidikan', 'usia', 'wawancara', 'sikap_perilaku'];
+
+    // Relasi inverse one-to-one ke Kandidat
+    public function kandidat()
     {
-        return $this->belongsTo(Kandidat::class, 'idKandidat');
+        return $this->belongsTo(Kandidat::class);
     }
 }

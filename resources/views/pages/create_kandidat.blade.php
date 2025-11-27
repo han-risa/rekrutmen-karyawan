@@ -1,130 +1,83 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="row">
-            <div class="col-12 col-md-6 order-md-1 order-last">
-                <h3>Create Kandidat</h3>
-                <p class="text-subtitle text-muted">Silahkan isi data kandidat.</p>
-            </div>
-            <div class="col-12 col-md-6 order-md-2 order-first">
-                <nav aria-label="breadcrumb" class="breadcrumb-header float-start float-lg-end">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="/kandidat">Kandidat</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Create</li>
-                    </ol>
-                </nav>
-            </div>
-        </div>
-    </x-slot>
+  <x-slot name="header">
+    <h3>Tambah Kandidat Baru</h3>
+  </x-slot>
 
-    <section class="section">
-        <div class="col-md-12 col-12">
-            <div class="card">
-                <div class="card-header">
-                    <h4 class="card-title">Form Data Kandidat</h4>
+  <section class="section">
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Formulir Kandidat & Penilaian</h4>
+          </div>
+
+          <div class="card-body">
+            <!-- PAKAI FORM BIASA + @csrf (PALING AMAN) -->
+            <form action="{{ route('kandidat.store') }}" method="POST" data-turbo="false" class="needs-validation" novalidate>
+
+              @csrf
+
+              <div class="row g-3">
+
+                <!-- Data Diri -->
+                <div class="col-md-8">
+                  <x-maz-input id="nama" name="nama" label="Nama Lengkap" placeholder="Masukkan nama lengkap" value="{{ old('nama') }}" required />
                 </div>
-                <form method="POST" action="/kandidat">@csrf
-                    <div class="card-content">
-                        <div class="card-body">
-                            <div class="form-body">
-                                <div class="row">
-                                    <div class="col-6">
-                                        <div class="form-group">
-                                            <label for="first-name-vertical">Nama Lengkap</label>
-                                            <input type="text" class="form-control" placeholder="Nama Lengkap"
-                                                name="nama">
 
-                                        </div>
-                                    </div>
+                <div class="col-md-4">
+                  <label class="form-label">Jenis Kelamin <span class="text-danger">*</span></label>
+                  <select name="jenisKelamin" class="form-select @error('jenisKelamin') is-invalid @enderror" required>
+                    <option value="">Pilih</option>
+                    <option value="L" {{ old('jenisKelamin')=='L' ? 'selected':'' }}>Laki-laki</option>
+                    <option value="P" {{ old('jenisKelamin')=='P' ? 'selected':'' }}>Perempuan</option>
+                  </select>
+                  @error('jenisKelamin')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                </div>
 
-                                    <div class="col-6">
-                                        <div class="form-group">
-                                            <label for="mobile-id-vertical">Email</label>
-                                            <div class="position-relative">
-                                                <input type="email" class="form-control" placeholder="Email"
-                                                    name="email">
-                                            </div>
-                                        </div>
-                                    </div>
+                <div class="col-12">
+                  <x-maz-input id="alamat" name="alamat" label="Alamat" placeholder="Alamat lengkap" value="{{ old('alamat') }}" />
+                </div>
 
-                                    <div class="col-6">
-                                        <div class="form-group">
-                                            <label for="mobile-id-vertical">No. Handphone</label>
-                                            <div class="position-relative">
-                                                <input type="text" class="form-control" placeholder="No. Handphone"
-                                                    name="noHp">
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="col-2">
-                                        <div class="form-group">
-                                            <label>Jenis Kelamin</label>
-                                            <div class="position-relative">
-                                                <fieldset class="form-group">
-                                                    <select class="form-select" name="jenisKelamin">
-                                                        <option>Laki-laki</option>
-                                                        <option>Perempuan</option>
-                                                    </select>
-                                                </fieldset>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-12">
-                                            <div class="form-group mb-3">
-                                                <label for="exampleFormControlTextarea1"
-                                                    class="form-label">Alamat</label>
-                                                <textarea class="form-control" name="alamat" rows="3"></textarea>
-                                            </div>
-                                        </div>
-                                        <div class="row mb-3">
-                                            <div class="col-sm-3">
-                                                <label for="invalid-state">Komunikasi</label>
-                                                <input type="text" class="form-control" name="komunikasi"
-                                                    placeholder="Nilai" min="0" max="40" required>
-                                                <div class="invalid-feedback">
-                                                    <i class="bx bx-radio-circle"></i>
-                                                    Masukkan nilai antara 0 - 40
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <label for="invalid-state">Kerjasama</label>
-                                                <input type="text" class="form-control" name="kerjasama"
-                                                    placeholder="Nilai" min="0" max="40" required>
-                                                <div class="invalid-feedback">
-                                                    <i class="bx bx-radio-circle"></i>
-                                                    Masukkan nilai antara 0 - 40
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <label for="invalid-state">Kejujuran</label>
-                                                <input type="text" class="form-control" name="kejujuran"
-                                                    placeholder="Nilai" min="0" max="40" required>
-                                                <div class="invalid-feedback">
-                                                    <i class="bx bx-radio-circle"></i>
-                                                    Masukkan nilai antara 0 - 40
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <label for="invalid-state">Interpersonal</label>
-                                                <input type="text" class="form-control" name="interpersonal"
-                                                    placeholder="Nilai" min="0" max="40" required>
-                                                <div class="invalid-feedback">
-                                                    <i class="bx bx-radio-circle"></i>
-                                                    Masukkan nilai antara 0 - 40
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-12 d-flex justify-content-end">
-                                            <button type="submit" class="btn btn-primary me-1 mb-1">Submit</button>
-                                            <button type="reset"
-                                                class="btn btn-light-secondary me-1 mb-1">Reset</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                </form>
-            </div>
+                <div class="col-md-6">
+                  <x-maz-input id="email" name="email" type="email" label="Email" placeholder="contoh@gmail.com" value="{{ old('email') }}" />
+                </div>
+
+                <div class="col-md-6">
+                  <x-maz-input id="noHp" name="noHp" label="No. HP" placeholder="08xxxxxxxxxx" value="{{ old('noHp') }}" />
+                </div>
+
+                <div class="col-12 border-top pt-4 mt-4">
+                  <h5 class="text-success">Penilaian Kriteria (Skala 0–100)</h5>
+                </div>
+
+                @foreach([
+                'lama_kerja' => 'Lama Kerja (tahun pengalaman)',
+                'prestasi_kerja' => 'Prestasi Kerja',
+                'pendidikan' => 'Tingkat Pendidikan',
+                'usia' => 'Usia (lebih muda lebih baik)',
+                'wawancara' => 'Hasil Wawancara',
+                'sikap_perilaku' => 'Sikap & Perilaku'
+                ] as $field => $label)
+
+                <div class="col-md-6">
+                  <x-maz-input :id="$field" :name="'skor['.$field.']'" type="number" min="0" max="100" step="0.01" :label="$label" placeholder="0 – 100" value="{{ old('skor.'.$field) }}" />
+                </div>
+                @endforeach
+
+              </div>
+
+              <div class="d-flex justify-content-end gap-3 mt-4">
+                <a href="{{ route('kandidat.index') }}" class="btn btn-secondary">Batal</a>
+                <button type="submit" class="btn btn-primary btn-lg">
+                  Simpan Kandidat
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
-    </section>
+
+      </div>
+    </div>
+  </section>
 </x-app-layout>

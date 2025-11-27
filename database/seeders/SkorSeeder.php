@@ -2,10 +2,7 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Faker\Factory as Faker;
-use Illuminate\Support\Facades\DB;
 use App\Models\Skor;
 
 class SkorSeeder extends Seeder
@@ -40,6 +37,12 @@ class SkorSeeder extends Seeder
             ['lama_kerja' => 40, 'prestasi_kerja' => 65, 'pendidikan' => 60, 'usia' => 66, 'wawancara' => 80, 'sikap_perilaku' => 80],
         ];
 
-        DB::table('skors')->insert($data);
+        foreach ($data as $index => $skorData) {
+            Skor::create(array_merge($skorData, [
+                'kandidat_id' => $index + 1, // Assign kandidat_id dari 1 sampai 20
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]));
+        }
     }
 }

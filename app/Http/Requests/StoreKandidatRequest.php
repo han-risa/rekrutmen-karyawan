@@ -21,10 +21,22 @@ class StoreKandidatRequest extends FormRequest
      *
      * @return array<string, mixed>
      */
-    public function rules()
+    public function rules(): array
     {
         return [
-            //
+            'nama'          => 'required|string|max:255',
+            'jenisKelamin'  => 'required|in:L,P',
+            'alamat'        => 'nullable|string',
+            'email'         => 'nullable|email|unique:kandidats,email',
+            'noHp'          => 'nullable|string|max:20',
+
+            'skor'          => 'nullable|array',
+            'skor.lama_kerja'       => 'nullable|numeric|min:0|max:100',
+            'skor.prestasi_kerja'   => 'nullable|numeric|min:0|max:100',
+            'skor.pendidikan'       => 'nullable|numeric|min:0|max:100',
+            'skor.usia'             => 'nullable|numeric|min:0|max:100',
+            'skor.wawancara'        => 'nullable|numeric|min:0|max:100',
+            'skor.sikap_perilaku'   => 'nullable|numeric|min:0|max:100',
         ];
     }
 }
