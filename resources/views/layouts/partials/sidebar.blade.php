@@ -14,7 +14,7 @@
 
   <!-- Menu Seleksi (Final & Rapi) -->
   <x-maz-sidebar-item name="SPK" icon="bi bi-calculator-fill">
-    <x-maz-sidebar-sub-item name="Hitung Bobot Entropy" :link="route('spk.hasil')">
+    <x-maz-sidebar-sub-item name="Hitung Bobot Entropy" :link="route('spk.entropy')">
     </x-maz-sidebar-sub-item>
 
     <x-maz-sidebar-sub-item name="Hasil Ranking PROMETHEE" :link="route('spk.hasil')">
